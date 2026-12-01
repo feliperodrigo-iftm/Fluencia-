@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Cursos de Idiomas | Fluência+</title>
+    <meta name="description" content="Explore trilhas de aprendizagem de idiomas no Fluência+. Filtre cursos de inglês, espanhol, francês, alemão e outros por nível e carga horária.">
+    <link rel="canonical" href="https://feliperodrigo-iftm.github.io/Fluencia-/idiomas.html">
+
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <a href="#conteudo-principal" class="pular-conteudo">Pular para o conteúdo</a>
+
+    <header>
+        <h1><a href="index.html">Fluência+</a></h1>
+        <nav aria-label="Navegação principal">
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="idiomas.html" aria-current="page">Catálogo de Idiomas</a></li>
+                <li><a href="index.html#niveis">Níveis de Fluência</a></li>
+                <li><a href="index.html#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="principal">
+        <main id="conteudo-principal">
+            <section class="catalogo-secao">
+                <h2>Catálogo de Cursos e Trilhas de Idiomas</h2>
+                <p>Pesquise por tema, filtre por idioma, ordene por carga horária e salve suas trilhas favoritas.</p>
+
+                <div class="controles-catalogo">
+                    <div class="campo-controle">
+                        <label for="busca-texto">Buscar curso ou foco:</label>
+                        <input type="search" id="busca-texto" placeholder="Ex: Viagens, Básico, Conversação...">
+                    </div>
+
+                    <div class="campo-controle">
+                        <label for="filtro-categoria">Filtrar por idioma:</label>
+                        <select id="filtro-categoria">
+                            <option value="todos">Todos os idiomas</option>
+                        </select>
+                    </div>
+
+                    <div class="campo-controle">
+                        <label for="ordenacao">Ordenar por:</label>
+                        <select id="ordenacao">
+                            <option value="titulo-asc">Nome (A - Z)</option>
+                            <option value="titulo-desc">Nome (Z - A)</option>
+                            <option value="horas-asc">Menor carga horária</option>
+                            <option value="horas-desc">Maior carga horária</option>
+                        </select>
+                    </div>
+
+                    <div class="campo-controle campo-check">
+                        <input type="checkbox" id="apenas-favoritos">
+                        <label for="apenas-favoritos">Mostrar apenas favoritos</label>
+                    </div>
+                </div>
+
+                <div class="resumo-catalogo" aria-label="Resumo dos cursos filtrados">
+                    <p><strong>Cursos exibidos:</strong> <span id="resumo-total">0</span></p>
+                    <p><strong>Carga horária total:</strong> <span id="resumo-horas-total">0</span>h</p>
+                    <p><strong>Média por curso:</strong> <span id="resumo-horas-media">0</span>h</p>
+                    <p><strong>Com certificado:</strong> <span id="resumo-certificados">0</span></p>
+                </div>
+
+                <p id="contador-resultados" class="contador-acessivel" aria-live="polite">Carregando cursos...</p>
+
+                <div id="mensagem-erro" class="alerta-erro" role="alert" hidden></div>
+
+                <p id="mensagem-vazia" class="alerta-vazio" hidden>
+                    Nenhum curso encontrado com os filtros selecionados. Tente limpar a busca ou escolher outro idioma.
+                </p>
+
+                <div id="lista-cursos" class="grade-cursos"></div>
+            </section>
+        </main>
+
+        <aside>
+            <div class="curiosidade">
+                <h2>Seus Favoritos</h2>
+                <p>
+                    Clique em <strong>Favoritar</strong> em qualquer curso para salvá-lo no seu navegador.
+                    Mesmo que você feche a aba, sua lista continuará salva!
+                </p>
+                <p><strong>Total de favoritos salvos:</strong> <span id="contador-favoritos">0</span></p>
+            </div>
+        </aside>
+    </div>
+
+    <template id="template-curso">
+        <article class="cartao-curso">
+            <div class="cartao-topo">
+                <span class="badge-categoria"></span>
+                <span class="badge-certificado"></span>
+            </div>
+            <h3 class="curso-titulo"></h3>
+            <p class="curso-nivel"></p>
+            <p class="curso-horas"></p>
+            <p class="curso-pratica"></p>
+            <div class="curso-habilidades"></div>
+            <button type="button" class="btn-favorito">Favoritar</button>
+        </article>
+    </template>
+
+    <footer>
+        <address>
+            Contato: <a href="mailto:contato@fluenciamais.edu.br">contato@fluenciamais.edu.br</a> |
+            Uberaba, MG
+        </address>
+        <p><small>&copy; <time datetime="2026">2026</time> Fluência+. Todos os direitos reservados.</small></p>
+    </footer>
+
+    <script src="js/idiomas.js"></script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+[
+  {
+    "id": 1,
+    "titulo": "Inglês para Viagens e Aeroportos",
+    "categoria": "Inglês",
+    "nivel": "A1 - Iniciante",
+    "cargaHoraria": 20,
+    "certificado": true,
+    "habilidades": ["Conversação", "Escuta", "Vocabulário"],
+    "pratica": {
+      "foco": "Situações cotidianas",
+      "modalidade": "Áudio e diálogos"
+    }
+  },
+  {
+    "id": 2,
+    "titulo": "Inglês Corporativo e Reuniões",
+    "categoria": "Inglês",
+    "nivel": "B2 - Intermediário Avançado",
+    "cargaHoraria": 45,
+    "certificado": true,
+    "habilidades": ["Negociação", "Escrita Formal", "Apresentações"],
+    "pratica": {
+      "foco": "Comunicação profissional",
+      "modalidade": "Simulações e leitura"
+    }
+  },
+  {
+    "id": 3,
+    "titulo": "Imersão em Inglês com Séries e Música",
+    "categoria": "Inglês",
+    "nivel": "B1 - Intermediário",
+    "cargaHoraria": 30,
+    "certificado": false,
+    "habilidades": ["Gírias", "Pronúncia", "Compreensão Auditiva"],
+    "pratica": {
+      "foco": "Escuta ativa",
+      "modalidade": "Cultura pop e legendas"
+    }
+  },
+  {
+    "id": 4,
+    "titulo": "Espanhol Básico para o Dia a Dia",
+    "categoria": "Espanhol",
+    "nivel": "A1 - Iniciante",
+    "cargaHoraria": 25,
+    "certificado": true,
+    "habilidades": ["Conversação", "Leitura", "Gramática Essencial"],
+    "pratica": {
+      "foco": "Vocabulário essencial",
+      "modalidade": "Flashcards e áudio"
+    }
+  },
+  {
+    "id": 5,
+    "titulo": "Espanhol Latino-Americano e Cultura",
+    "categoria": "Espanhol",
+    "nivel": "B1 - Intermediário",
+    "cargaHoraria": 35,
+    "certificado": false,
+    "habilidades": ["Expressões Regionais", "Escuta", "Debate"],
+    "pratica": {
+      "foco": "Sotaques e cultura",
+      "modalidade": "Podcasts e artigos"
+    }
+  },
+  {
+    "id": 6,
+    "titulo": "Preparatório DELE Avançado",
+    "categoria": "Espanhol",
+    "nivel": "C1 - Avançado",
+    "cargaHoraria": 60,
+    "certificado": true,
+    "habilidades": ["Redação", "Interpretação", "Fluência Oral"],
+    "pratica": {
+      "foco": "Proficiência acadêmica",
+      "modalidade": "Simulados completos"
+    }
+  },
+  {
+    "id": 7,
+    "titulo": "Francês Essencial: Primeiros Passos",
+    "categoria": "Francês",
+    "nivel": "A1 - Iniciante",
+    "cargaHoraria": 24,
+    "certificado": true,
+    "habilidades": ["Fonética", "Saudações", "Leitura"],
+    "pratica": {
+      "foco": "Pronúncia e base",
+      "modalidade": "Repetição espaçada"
+    }
+  },
+  {
+    "id": 8,
+    "titulo": "Francês para Gastronomia e Turismo",
+    "categoria": "Francês",
+    "nivel": "A2 - Básico",
+    "cargaHoraria": 32,
+    "certificado": false,
+    "habilidades": ["Vocabulário Cultural", "Diálogos", "Escuta"],
+    "pratica": {
+      "foco": "Imersão temática",
+      "modalidade": "Diálogos guiados"
+    }
+  },
+  {
+    "id": 9,
+    "titulo": "Alemão Estruturado sem Complicação",
+    "categoria": "Alemão",
+    "nivel": "A1 - Iniciante",
+    "cargaHoraria": 40,
+    "certificado": true,
+    "habilidades": ["Estrutura de Frases", "Vocabulário", "Pronúncia"],
+    "pratica": {
+      "foco": "Construção de frases",
+      "modalidade": "Exercícios práticos"
+    }
+  },
+  {
+    "id": 10,
+    "titulo": "Alemão Técnico e Acadêmico",
+    "categoria": "Alemão",
+    "nivel": "B2 - Intermediário Avançado",
+    "cargaHoraria": 55,
+    "certificado": true,
+    "habilidades": ["Leitura Científica", "Escrita", "Argumentação"],
+    "pratica": {
+      "foco": "Textos especializados",
+      "modalidade": "Leitura e fichamento"
+    }
+  },
+  {
+    "id": 11,
+    "titulo": "Italiano com Cinema e Música",
+    "categoria": "Italiano",
+    "nivel": "A2 - Básico",
+    "cargaHoraria": 28,
+    "certificado": false,
+    "habilidades": ["Entonação", "Conversação", "Cultura"],
+    "pratica": {
+      "foco": "Compreensão natural",
+      "modalidade": "Imersão audiovisual"
+    }
+  },
+  {
+    "id": 12,
+    "titulo": "Japonês Introdutório: Hiragana e Katakana",
+    "categoria": "Japonês",
+    "nivel": "A1 - Iniciante",
+    "cargaHoraria": 50,
+    "certificado": true,
+    "habilidades": ["Escrita", "Leitura", "Expressões Básicas"],
+    "pratica": {
+      "foco": "Sistemas de escrita",
+      "modalidade": "Flashcards e traçado"
+    }
+  }
+]
