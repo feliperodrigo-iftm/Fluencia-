@@ -1,11 +1,11 @@
 let todosOsCursos = [];
 let favoritos = JSON.parse(localStorage.getItem("fluencia_favoritos")) || [];
+let categoriaSelecionada = "todos";
 
-// Referências do DOM
 const listaCursosEl = document.getElementById("lista-cursos");
 const templateCurso = document.getElementById("template-curso");
 const buscaInput = document.getElementById("busca-texto");
-const filtroCategoriaSelect = document.getElementById("filtro-categoria");
+const botoesCategoriaEl = document.getElementById("botoes-categoria");
 const ordenacaoSelect = document.getElementById("ordenacao");
 const apenasFavoritosCheck = document.getElementById("apenas-favoritos");
 
@@ -17,7 +17,16 @@ const mensagemVaziaEl = document.getElementById("mensagem-vazia");
 const resumoTotalEl = document.getElementById("resumo-total");
 const resumoHorasTotalEl = document.getElementById("resumo-horas-total");
 const resumoHorasMediaEl = document.getElementById("resumo-horas-media");
-const resumoCertificadosEl = document.getElementById("resumo-certificados");
+const resumoAudioEl = document.getElementById("resumo-audio");
+
+const modalDetalhes = document.getElementById("modal-detalhes");
+const modalTitulo = document.getElementById("modal-titulo");
+const modalImg = document.getElementById("modal-img");
+const modalNivel = document.getElementById("modal-nivel");
+const modalHoras = document.getElementById("modal-horas");
+const modalPratica = document.getElementById("modal-pratica");
+const modalDescricao = document.getElementById("modal-descricao");
+const btnFecharModal = document.getElementById("btn-fechar-modal");
 
 async function carregarCursos() {
     try {
@@ -27,31 +36,49 @@ async function carregarCursos() {
         }
 
         todosOsCursos = await r.json();
-        preencherCategorias(todosOsCursos);
+        preencherBotoesCategorias(todosOsCursos);
         atualizarContadorFavoritos();
         aplicarFiltrosEOrdenacao();
     } catch (erro) {
         contadorResultadosEl.textContent = "";
-        mensagemErroEl.textContent = "Ops! Não conseguimos carregar o catálogo de idiomas no momento. Tente recarregar a página.";
+        mensagemErroEl.textContent = "Não conseguimos carregar o catálogo de idiomas no momento. Tente recarregar a página.";
         mensagemErroEl.hidden = false;
         console.error(erro);
     }
 }
 
-function preencherCategorias(cursos) {
+function preencherBotoesCategorias(cursos) {
     const categoriasUnicas = [...new Set(cursos.map((curso) => curso.categoria))];
 
     categoriasUnicas.forEach((categoria) => {
-        const option = document.createElement("option");
-        option.value = categoria;
-        option.textContent = categoria;
-        filtroCategoriaSelect.appendChild(option);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn-filtro";
+        btn.textContent = categoria;
+        btn.dataset.categoria = categoria;
+        btn.setAttribute("aria-pressed", "false");
+        botoesCategoriaEl.appendChild(btn);
+    });
+
+    botoesCategoriaEl.addEventListener("click", (evento) => {
+        const botao = evento.target.closest(".btn-filtro");
+        if (!botao) return;
+
+        categoriaSelecionada = botao.dataset.categoria;
+
+        botoesCategoriaEl.querySelectorAll(".btn-filtro").forEach((b) => {
+            b.classList.remove("ativo");
+            b.setAttribute("aria-pressed", "false");
+        });
+
+        botao.classList.add("ativo");
+        botao.setAttribute("aria-pressed", "true");
+        aplicarFiltrosEOrdenacao();
     });
 }
 
 function aplicarFiltrosEOrdenacao() {
     const termoBusca = buscaInput.value.trim().toLowerCase();
-    const categoriaSelecionada = filtroCategoriaSelect.value;
     const criterioOrdenacao = ordenacaoSelect.value;
     const somenteFavoritos = apenasFavoritosCheck.checked;
 
@@ -87,10 +114,10 @@ function atualizarResumo(lista) {
         (acc, curso) => {
             acc.total += 1;
             acc.horas += curso.cargaHoraria;
-            if (curso.certificado) acc.certificados += 1;
+            if (curso.audioNativo) acc.comAudio += 1;
             return acc;
         },
-        { total: 0, horas: 0, certificados: 0 }
+        { total: 0, horas: 0, comAudio: 0 }
     );
 
     const mediaHoras = estatisticas.total > 0
@@ -100,7 +127,7 @@ function atualizarResumo(lista) {
     resumoTotalEl.textContent = estatisticas.total;
     resumoHorasTotalEl.textContent = estatisticas.horas;
     resumoHorasMediaEl.textContent = mediaHoras;
-    resumoCertificadosEl.textContent = estatisticas.certificados;
+    resumoAudioEl.textContent = estatisticas.comAudio;
 }
 
 function renderizarCursos(lista) {
@@ -121,12 +148,12 @@ function renderizarCursos(lista) {
     lista.forEach((curso) => {
         const clone = templateCurso.content.cloneNode(true);
 
+        const articleEl = clone.querySelector(".cartao-curso");
+        articleEl.dataset.id = curso.id;
+        articleEl.dataset.categoria = curso.categoria;
+        articleEl.dataset.horas = curso.cargaHoraria;
+
         clone.querySelector(".badge-categoria").textContent = curso.categoria;
-
-        const badgeCertificado = clone.querySelector(".badge-certificado");
-        badgeCertificado.textContent = curso.certificado ? "Com Certificado" : "Estudo Livre";
-        badgeCertificado.classList.add(curso.certificado ? "com-certificado" : "sem-certificado");
-
         clone.querySelector(".curso-titulo").textContent = curso.titulo;
         clone.querySelector(".curso-nivel").textContent = `Nível: ${curso.nivel}`;
         clone.querySelector(".curso-horas").textContent = `Carga horária: ${curso.cargaHoraria} horas`;
@@ -141,10 +168,12 @@ function renderizarCursos(lista) {
             containerHabilidades.appendChild(tag);
         });
 
+        clone.querySelector(".btn-detalhes").addEventListener("click", () => abrirModalCurso(curso));
+
         const btnFavorito = clone.querySelector(".btn-favorito");
         const ehFavorito = favoritos.includes(curso.id);
         btnFavorito.textContent = ehFavorito ? "★ Favoritado" : "☆ Favoritar";
-        btnFavorito.setAttribute("aria-pressed", ehFavorito);
+        btnFavorito.setAttribute("aria-pressed", String(ehFavorito));
         if (ehFavorito) btnFavorito.classList.add("favoritado");
 
         btnFavorito.addEventListener("click", () => alternarFavorito(curso.id));
@@ -152,6 +181,22 @@ function renderizarCursos(lista) {
         listaCursosEl.appendChild(clone);
     });
 }
+
+function abrirModalCurso(curso) {
+    modalTitulo.textContent = curso.titulo;
+    modalImg.setAttribute("src", curso.imagem);
+    modalImg.setAttribute("alt", curso.altImagem);
+    modalNivel.textContent = `Nível: ${curso.nivel}`;
+    modalHoras.textContent = `Carga horária: ${curso.cargaHoraria} horas`;
+    modalPratica.textContent = `Foco: ${curso.pratica.foco} (${curso.pratica.modalidade})`;
+    modalDescricao.textContent = curso.descricao;
+    modalDetalhes.showModal();
+}
+
+btnFecharModal.addEventListener("click", () => modalDetalhes.close());
+modalDetalhes.addEventListener("click", (e) => {
+    if (e.target === modalDetalhes) modalDetalhes.close();
+});
 
 function alternarFavorito(idCurso) {
     if (favoritos.includes(idCurso)) {
@@ -170,7 +215,6 @@ function atualizarContadorFavoritos() {
 }
 
 buscaInput.addEventListener("input", aplicarFiltrosEOrdenacao);
-filtroCategoriaSelect.addEventListener("change", aplicarFiltrosEOrdenacao);
 ordenacaoSelect.addEventListener("change", aplicarFiltrosEOrdenacao);
 apenasFavoritosCheck.addEventListener("change", aplicarFiltrosEOrdenacao);
 

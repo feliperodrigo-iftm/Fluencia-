@@ -8,8 +8,9 @@
     <link rel="canonical" href="https://feliperodrigo-iftm.github.io/Fluencia-/">
 
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Fluência+">
-    <meta property="og:description" content="idiomas, técnicas de imersão, repetição espaçada, dicas de conversação e níveis de fluência.">
+    <meta property="og:site_name" content="Fluência+">
+    <meta property="og:title" content="Fluência+ | Guia de Aprendizagem de Idiomas">
+    <meta property="og:description" content="Técnicas de imersão, repetição espaçada, dicas de conversação e guia completo de níveis de fluência.">
     <meta property="og:image" content="https://feliperodrigo-iftm.github.io/Fluencia-/imagens/icone-sf.png">
     <meta property="og:url" content="https://feliperodrigo-iftm.github.io/Fluencia-/">
     <meta property="og:locale" content="pt_BR">
@@ -19,20 +20,28 @@
 
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/main.css">
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 </head>
 <body>
     <a href="#conteudo-principal" class="pular-conteudo">Pular para o conteúdo</a>
 
     <header>
         <h1><a href="index.html">Fluência+</a></h1>
+
+        <div class="acoes-header">
+            <button type="button" id="btn-tema" class="btn-tema" aria-label="Alternar entre tema claro e escuro">
+                Tema Escuro
+            </button>
+            <button type="button" id="btn-menu" class="btn-menu" aria-expanded="false" aria-controls="menu-lista" hidden>
+                ☰ Menu
+            </button>
+        </div>
+
         <nav aria-label="Navegação principal">
-            <ul>
-                <li><a href="index.html">Início</a></li>
+            <ul id="menu-lista">
+                <li><a href="index.html" aria-current="page">Início</a></li>
                 <li><a href="idiomas.html">Catálogo de Idiomas</a></li>
-                <li><a href="#destaques">Métodos de Estudo</a></li>
-                <li><a href="#niveis">Níveis de Fluência</a></li>
-                <li><a href="#contato">Contato</a></li>
+                <li><a href="pratica.html">Prática e Quiz</a></li>
             </ul>
         </nav>
     </header>
@@ -154,18 +163,21 @@
 
             <section id="contato" class="secao-3">
                 <h2>Formulário de Contato</h2>
-                <form action="#" method="post">
+                <form id="form-contato" action="#" method="post" novalidate>
                     <fieldset>
                         <legend>Dados Pessoais</legend>
 
                         <label for="nome">Nome completo:</label>
-                        <input type="text" id="nome" name="nome" placeholder="Digite seu nome" required>
+                        <input type="text" id="nome" name="nome" placeholder="Digite seu nome (mín. 3 letras)" required minlength="3" aria-describedby="erro-nome">
+                        <span id="erro-nome" class="erro-campo" aria-live="polite"></span>
 
                         <label for="email">E-mail:</label>
-                        <input type="email" id="email" name="email" placeholder="seuemail@exemplo.com" required>
+                        <input type="email" id="email" name="email" placeholder="seuemail@exemplo.com" required pattern="^[^\s@]+@[^\s@]+\.[^\s@]{2,}$" aria-describedby="erro-email">
+                        <span id="erro-email" class="erro-campo" aria-live="polite"></span>
 
                         <label for="telefone">Telefone / WhatsApp:</label>
-                        <input type="tel" id="telefone" name="telefone" placeholder="(00) 00000-0000">
+                        <input type="tel" id="telefone" name="telefone" placeholder="(34) 99999-9999" required pattern="^\(?\d{2}\)?\s?\d{4,5}-?\d{4}$" aria-describedby="erro-telefone">
+                        <span id="erro-telefone" class="erro-campo" aria-live="polite"></span>
                     </fieldset>
 
                     <fieldset>
@@ -179,11 +191,17 @@
                             <option value="alemao">Alemão (DE)</option>
                         </select>
 
+                        <label for="horas-semana">Meta de horas de estudo por semana (1 a 40):</label>
+                        <input type="number" id="horas-semana" name="horasSemana" placeholder="Ex: 5" required min="1" max="40" aria-describedby="erro-horas">
+                        <span id="erro-horas" class="erro-campo" aria-live="polite"></span>
+
                         <label for="mensagem">Sua dúvida ou objetivo:</label>
-                        <textarea id="mensagem" name="mensagem" rows="5" placeholder="Como podemos ajudar?" required></textarea>
+                        <textarea id="mensagem" name="mensagem" rows="5" placeholder="Descreva seu objetivo (mín. 10 caracteres)" required minlength="10" aria-describedby="erro-mensagem"></textarea>
+                        <span id="erro-mensagem" class="erro-campo" aria-live="polite"></span>
                     </fieldset>
 
                     <button type="submit">Enviar Mensagem</button>
+                    <p id="status-formulario" class="status-form" aria-live="polite"></p>
                 </form>
             </section>
         </main>
@@ -235,5 +253,8 @@
         }
     }
     </script>
+
+    <script src="js/global.js"></script>
+    <script src="js/validacao.js"></script>
 </body>
 </html>

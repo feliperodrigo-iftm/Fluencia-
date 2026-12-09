@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prática e Quiz de Idiomas | Fluência+</title>
+    <meta name="description" content="Pratique sua compreensão em inglês, espanhol, francês e italiano com nosso quiz interativo e síntese de pronúncia nativa no Fluência+.">
+    <link rel="canonical" href="https://feliperodrigo-iftm.github.io/Fluencia-/pratica.html">
+
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+    <a href="#conteudo-principal" class="pular-conteudo">Pular para o conteúdo</a>
+
+    <header>
+        <h1><a href="index.html">Fluência+</a></h1>
+
+        <div class="acoes-header">
+            <button type="button" id="btn-tema" class="btn-tema" aria-label="Alternar entre tema claro e escuro">
+                Tema Escuro
+            </button>
+            <button type="button" id="btn-menu" class="btn-menu" aria-expanded="false" aria-controls="menu-lista" hidden>
+                ☰ Menu
+            </button>
+        </div>
+
+        <nav aria-label="Navegação principal">
+            <ul id="menu-lista">
+                <li><a href="index.html">Início</a></li>
+                <li><a href="idiomas.html">Catálogo de Idiomas</a></li>
+                <li><a href="pratica.html" aria-current="page">Prática e Quiz</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="principal">
+        <main id="conteudo-principal">
+            <section class="cartao-curso">
+                <h2>Quiz Interativo e Treinador de Pronúncia</h2>
+                <p>Ouça a expressão no idioma original usando a <strong>Web Speech API</strong> nativa do navegador e escolha a tradução correta.</p>
+
+                <div class="quiz-box">
+                    <p id="quiz-progresso" class="contador-acessivel">Pergunta 1 de 4</p>
+                    <span id="quiz-idioma-tag" class="badge-categoria">Inglês (EN)</span>
+                    <h3 id="quiz-frase" class="quiz-frase">"Could you give me a hand with this?"</h3>
+
+                    <button type="button" id="btn-ouvir" class="btn-tema">Ouvir Pronúncia</button>
+
+                    <div id="quiz-opcoes" class="grupo-opcoes-quiz"></div>
+
+                    <p id="quiz-feedback" class="quiz-feedback" aria-live="polite"></p>
+
+                    <div class="cartao-acoes">
+                        <button type="button" id="btn-proxima" class="btn-favorito" hidden>Próxima Pergunta</button>
+                        <button type="button" id="btn-reiniciar" class="btn-detalhes" hidden>Refazer Quiz</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <aside>
+            <div class="curiosidade">
+                <h2>Desempenho no Quiz</h2>
+                <p><strong>Acertos nesta rodada:</strong> <span id="quiz-pontos">0</span></p>
+                <p><strong>Melhor pontuação salva:</strong> <span id="quiz-recorde">0</span></p>
+                <p>
+                    Dica: clique em <strong>Ouvir Pronúncia</strong> antes de ler as alternativas para treinar a escuta ativa.
+                </p>
+            </div>
+        </aside>
+    </div>
+
+    <footer>
+        <address>
+            Contato: <a href="mailto:contato@fluenciamais.edu.br">contato@fluenciamais.edu.br</a> |
+            Uberaba, MG
+        </address>
+        <p><small>&copy; <time datetime="2026">2026</time> Fluência+. Todos os direitos reservados.</small></p>
+    </footer>
+
+    <script src="js/global.js"></script>
+    <script src="js/pratica.js"></script>
+</body>
+</html>
