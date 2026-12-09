@@ -23,16 +23,9 @@ Na página **Prática e Quiz (`pratica.html`)**, foi desenvolvido um **Treinador
 
 ---
 
-## Evidências de Validação e Auditoria (Lighthouse >= 90)
+## Imagens
 
-### 1. Telas do Projeto (Desktop, Mobile, Tema Escuro e Modal)
+### Telas do Projeto (Desktop, Mobile, Tema Escuro e Modal)
 ![Página Inicial](imagens/print-index.png)
 ![Catálogo e Modal](imagens/print-catalogo.png)
 ![Tema Escuro e Quiz](imagens/print-pratica.png)
-
-### 2. Validação W3C e Schema.org
-![Validação W3C](imagens/print-w3c.png)
-![Validação Schema.org](imagens/print-schema.png)
-
-### 3. Auditoria Google Lighthouse (>= 90 nas 4 categorias)
-![Lighthouse](imagens/print-lighthouse.png)
