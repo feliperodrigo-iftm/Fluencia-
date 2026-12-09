@@ -1,9 +1,5 @@
 # Documentação de SEO — Fluência+
 
-**Site publicado:** [https://feliperodrigo-iftm.github.io/Fluencia-/](https://feliperodrigo-iftm.github.io/Fluencia-/)
-
----
-
 ## 1. Palavras-Chave Definidas
 
 Para orientar a estrutura semântica e o conteúdo das páginas, foram escolhidas **3 palavras-chave principais** alinhadas ao tema de educação e idiomas:
