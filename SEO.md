@@ -38,14 +38,3 @@ Para orientar a estrutura semântica e o conteúdo das páginas, foram escolhida
 * Correção da hierarquia de títulos (mantendo apenas um `<h1>` por página) e adição de `meta description`, elevando a nota de **SEO**.
 * Inclusão de `aria-label` na navegação, ajuste de contraste entre texto e fundo e associação correta de `label` nos inputs, elevando a nota de **Acessibilidade**.
 * Conversão das imagens de `.jpeg` para `.webp` e adição de `loading="lazy"`, reduzindo o tempo de carregamento em dispositivos móveis.
-
----
-
-## 4. Evidências de Validação
-
-* **Schema.org Validator (`0 errors`):**
-  ![Validação Schema.org](imagens/print-schema.png)
-
-* **Lighthouse Mobile (Antes vs. Depois):**
-  ![Lighthouse Antes](imagens/print-lighthouse-antes.png)
-  ![Lighthouse Depois](imagens/print-lighthouse-depois.png)
