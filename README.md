@@ -2,8 +2,6 @@
 
 ## Sobre o Projeto
 
-O **Fluência+** é um portal educacional responsivo desenvolvido ao longo das Atividades 1 a 4, integrando HTML5 semântico, otimização para SEO, consumo assíncrono de dados em JSON e interatividade com JavaScript puro.
-
 ### Páginas do Site
 1. **Início (`index.html`):** Artigos sobre métodos de aprendizagem (Imersão, Repetição Espaçada e Conversação), guia de níveis de proficiência (CEFR) e formulário de contato com validação acessível.
 2. **Catálogo de Idiomas (`idiomas.html`):** Carregamento dinâmico via `fetch` + `async/await` a partir de `dados.json`, filtros combinados por texto e botões (`dataset`), estatísticas calculadas com `reduce`, persistência de favoritos no `localStorage` e janela modal `<dialog>` com detalhes de cada trilha.
