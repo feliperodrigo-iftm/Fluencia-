@@ -1,7 +1,5 @@
 # Fluência+ — Plataforma de Aprendizagem de Idiomas
 
----
-
 ## Sobre o Projeto
 
 O **Fluência+** é um portal educacional responsivo desenvolvido ao longo das Atividades 1 a 4, integrando HTML5 semântico, otimização para SEO, consumo assíncrono de dados em JSON e interatividade com JavaScript puro.
