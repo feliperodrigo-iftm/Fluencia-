@@ -1,7 +1,5 @@
 # Fluência+ — Plataforma de Aprendizagem de Idiomas
 
-**Site publicado no GitHub Pages:** [https://feliperodrigo-iftm.github.io/Fluencia-/](https://feliperodrigo-iftm.github.io/Fluencia-/)
-
 ---
 
 ## Sobre o Projeto
