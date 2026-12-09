@@ -25,7 +25,7 @@ Na página **Prática e Quiz (`pratica.html`)**, foi desenvolvido um **Treinador
 
 ## Imagens
 
-### Telas do Projeto (Desktop, Mobile, Tema Escuro e Modal)
+### Telas do Projeto
 ![Página Inicial](imagens/print-index.png)
 ![Catálogo e Modal](imagens/print-catalogo.png)
 ![Tema Escuro e Quiz](imagens/print-pratica.png)
